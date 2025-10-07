@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <script src="https://sdk-cdn.mypurecloud.com/javascript/genesys-cloud-client-app-sdk/latest/clien</head>
+<body>
+ <h1>My Genesys Cloud App</h1>
+ <button id="btn">Get User Info</button>
+ <script>
+ const platformClient = require('platformClient');
+ const client = platformClient.ApiClient.instance;
+ client.setAccessToken("xPcdpUVxHzzbuLnCj4UZmJvQW0Eo0IW1lzpKwIcBsml5PBgatqa21ij0016ifInCouFL_8Lwh0PsvP12lT5c1w");
+ const usersApi = new platformClient.UsersApi();
+ document.getElementById('btn').addEventListener('click', () => {
+ usersApi.getUsersMe().then(user => alert(`Hello ${user.name}`));
+ });
+ </script>
+</body>
+</html>
